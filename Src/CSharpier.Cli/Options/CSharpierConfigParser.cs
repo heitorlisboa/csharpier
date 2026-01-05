@@ -85,6 +85,7 @@ internal static class CSharpierConfigParser
     {
         var deserializer = new DeserializerBuilder()
             .WithNamingConvention(CamelCaseNamingConvention.Instance)
+            .WithTypeConverter(new KebabCaseEnumTypeConverter())
             .IgnoreUnmatchedProperties()
             .Build();
 

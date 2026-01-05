@@ -3,42 +3,54 @@ hide_table_of_contents: true
 ---
 
 CSharpier has support for a configuration file. You can use any of the following files
-- A ```.csharpierrc``` file in JSON or YAML.
-- A ```.csharpierrc.json``` or ```.csharpierrc.yaml``` file.
-- A ```.editorconfig``` file. See [EditorConfig](#editorconfig) section below.
+
+- A `.csharpierrc` file in JSON or YAML.
+- A `.csharpierrc.json` or `.csharpierrc.yaml` file.
+- A `.editorconfig` file. See [EditorConfig](#editorconfig) section below.
 
 The configuration file will be resolved based on the location of the file being formatted.
+
 - If a `.csharpierrc` file exists somewhere at or above the given file, that will be used.
 - Otherwise if an `.editorconfig` file exists somewhere at or above the given file, that will be used. Respecting editorconfig inheritance.
+
 ### Configuration Options
+
 JSON
+
 ```json
 {
   "printWidth": 100,
   "useTabs": false,
   "indentSize": 4,
   "endOfLine": "auto",
-  "fieldAttributePlacement": "separateLine"
+  "fieldAttributePlacement": "separate-line"
 }
 ```
+
 YAML
+
 ```yaml
 printWidth: 100
 useTabs: false
 indentSize: 4
 endOfLine: auto
-fieldAttributePlacement: separateLine
+fieldAttributePlacement: separate-line
 ```
 
 #### Print Width
+
 Specify at what point the printer will wrap content. This is not a hard limit. Some lines will be shorter or longer.
 
 Default `100`
+
 #### Use Tabs
+
 Indent lines with tabs instead of spaces.
 
 Default `false`
+
 #### Indent Size
+
 Specify the number of spaces used per indentation level.
 
 Default for C# `4`\
@@ -60,12 +72,13 @@ Controls how attributes are placed on fields and properties.
 
 Valid options:
 
-- "separateLine" - Attributes are always placed on a separate line from the field/property declaration. A blank line is added before the attribute if there are other members above.
-- "allowInline" - Attributes can be placed on the same line as the field/property declaration if they fit within the print width. If they don't fit, each attribute is placed on its own line without forcing a blank line before.
+- "separate-line" - Attributes are always placed on a separate line from the field/property declaration. A blank line is added before the attribute if there are other members above.
+- "allow-inline" - Attributes can be placed on the same line as the field/property declaration if they fit within the print width. If they don't fit, each attribute is placed on its own line without forcing a blank line before.
 
-Default `separateLine`
+Default `separate-line`
 
-Example with `separateLine` (default):
+Example with `separate-line` (default):
+
 ```csharp
 public class Example
 {
@@ -79,7 +92,8 @@ public class Example
 }
 ```
 
-Example with `allowInline`:
+Example with `allow-inline`:
+
 ```csharp
 public class Example
 {
@@ -91,7 +105,8 @@ public class Example
 
 Note: This option only affects fields and properties. Methods always have attributes on separate lines.
 
-### Configuration Overrides ###
+### Configuration Overrides
+
 Overrides allows you to specify different configuration options based on glob patterns. This can be used to format non-standard extensions, or to change options based on file path. Top level options will apply to `**/*.{cs,csx}`
 
 ```json
@@ -111,15 +126,16 @@ Overrides allows you to specify different configuration options based on glob pa
 
 ```yaml
 overrides:
-  - files: "*.{csr,cst}"
-    formatter: "csharp"
+  - files: '*.{csr,cst}'
+    formatter: 'csharp'
     indentSize: 2
     useTabs: true
     printWidth: 10
-    endOfLine: "LF"
+    endOfLine: 'LF'
 ```
 
 ### EditorConfig
+
 CSharpier supports configuration via an `.editorconfig` file. A `.csharpierrc*` file in the same directory will take priority.
 
 ```ini
@@ -144,6 +160,7 @@ max_line_length = 100
 ```
 
 Formatting non-standard file extensions using csharpier can be accomplished with the `csharpier_formatter` option
+
 ```ini
 [*.cst]
 csharpier_formatter = csharp
@@ -153,7 +170,8 @@ max_line_length = 80
 ```
 
 CSharpier-specific options are prefixed with `csharpier_`:
+
 ```ini
 [*.cs]
-csharpier_field_attribute_placement = allowinline
+csharpier_field_attribute_placement = allow_inline
 ```

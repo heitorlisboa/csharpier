@@ -140,9 +140,11 @@ internal class EditorConfigSections
             var fieldAttributePlacement = sections
                 .LastOrDefault(o => o.FieldAttributePlacement != null)
                 ?.FieldAttributePlacement;
+            // Normalize snake_case to match enum values (e.g., "allow_inline" -> "allowinline")
+            var normalizedFieldAttributePlacement = fieldAttributePlacement?.Replace("_", "");
             if (
                 Enum.TryParse(
-                    fieldAttributePlacement,
+                    normalizedFieldAttributePlacement,
                     true,
                     out FieldAttributePlacement parsedFieldAttributePlacement
                 )

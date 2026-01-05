@@ -20,7 +20,9 @@ internal class CaseInsensitiveEnumConverter<TEnum> : JsonConverter<TEnum>
         }
 
         var enumText = reader.GetString();
-        if (Enum.TryParse(enumText, ignoreCase: true, out TEnum result))
+        // Normalize kebab-case to match enum values (e.g., "allow-inline" -> "allowinline")
+        var normalizedEnumText = enumText?.Replace("-", "");
+        if (Enum.TryParse(normalizedEnumText, ignoreCase: true, out TEnum result))
         {
             return result;
         }

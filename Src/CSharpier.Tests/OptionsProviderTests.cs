@@ -256,7 +256,7 @@ xmlWhitespaceSensitivity: xaml
         var context = new TestContext();
         context.WhenAFileExists(
             "c:/test/.csharpierrc",
-            "{ \"fieldAttributePlacement\": \"allowInline\" }"
+            "{ \"fieldAttributePlacement\": \"allow-inline\" }"
         );
 
         var result = await context.CreateProviderAndGetOptionsFor("c:/test", "c:/test/test.cs");
@@ -268,7 +268,7 @@ xmlWhitespaceSensitivity: xaml
     public async Task Should_Return_FieldAttributePlacement_With_Yaml()
     {
         var context = new TestContext();
-        context.WhenAFileExists("c:/test/.csharpierrc", "fieldAttributePlacement: allowInline");
+        context.WhenAFileExists("c:/test/.csharpierrc", "fieldAttributePlacement: allow-inline");
 
         var result = await context.CreateProviderAndGetOptionsFor("c:/test", "c:/test/test.cs");
 
@@ -395,7 +395,7 @@ overrides:
             "c:/test/.editorconfig",
             """
             [*]
-            csharpier_field_attribute_placement = allowinline
+            csharpier_field_attribute_placement = allow_inline
             """
         );
 

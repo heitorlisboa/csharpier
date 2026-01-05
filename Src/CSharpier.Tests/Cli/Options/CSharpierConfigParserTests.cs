@@ -64,7 +64,7 @@ public class CSharpierConfigParserTests
     {
         var options = CSharpierConfigParser.CreateFromContent(
             """
-            fieldAttributePlacement: allowInline
+            fieldAttributePlacement: allow-inline
             """
         );
 
@@ -77,7 +77,7 @@ public class CSharpierConfigParserTests
         var options = CSharpierConfigParser.CreateFromContent(
             """
             {
-                "fieldAttributePlacement": "allowInline"
+                "fieldAttributePlacement": "allow-inline"
             }
             """
         );
@@ -93,7 +93,7 @@ public class CSharpierConfigParserTests
             overrides:
                 - files: "*.cs"
                   formatter: "csharp"
-                  fieldAttributePlacement: allowInline
+                  fieldAttributePlacement: allow-inline
             """
         );
 
