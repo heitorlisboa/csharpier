@@ -7,6 +7,8 @@ public class CodeFormatterOptions
     public int IndentSize { get; init; } = 4;
     public EndOfLine EndOfLine { get; init; } = EndOfLine.Auto;
     public bool IncludeGenerated { get; init; }
+    public FieldAttributePlacement FieldAttributePlacement { get; init; } =
+        FieldAttributePlacement.SeparateLine;
 
     internal PrinterOptions ToPrinterOptions()
     {
@@ -17,6 +19,7 @@ public class CodeFormatterOptions
             IndentSize = this.IndentSize,
             EndOfLine = this.EndOfLine,
             IncludeGenerated = this.IncludeGenerated,
+            FieldAttributePlacement = this.FieldAttributePlacement,
         };
     }
 }
@@ -25,4 +28,10 @@ public enum IndentStyle
 {
     Spaces,
     Tabs,
+}
+
+public enum FieldAttributePlacement
+{
+    SeparateLine,
+    AllowInline,
 }

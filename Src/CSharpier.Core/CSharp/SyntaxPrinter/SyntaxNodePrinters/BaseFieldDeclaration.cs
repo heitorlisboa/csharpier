@@ -8,18 +8,24 @@ internal static class BaseFieldDeclaration
 {
     public static Doc Print(BaseFieldDeclarationSyntax node, PrintingContext context)
     {
-        var docs = new DocListBuilder(5);
-        docs.Add(AttributeLists.Print(node, node.AttributeLists, context));
-        docs.Add(Modifiers.PrintSorted(node.Modifiers, context));
+        // Build the declaration part without attributes
+        var declarationDocs = new DocListBuilder(4);
+        declarationDocs.Add(Modifiers.PrintSorted(node.Modifiers, context));
         if (node is EventFieldDeclarationSyntax eventFieldDeclarationSyntax)
         {
-            docs.Add(Token.PrintWithSuffix(eventFieldDeclarationSyntax.EventKeyword, " ", context));
+            declarationDocs.Add(
+                Token.PrintWithSuffix(eventFieldDeclarationSyntax.EventKeyword, " ", context)
+            );
         }
 
-        docs.Add(
+        declarationDocs.Add(
             VariableDeclaration.Print(node.Declaration, context),
             Token.Print(node.SemicolonToken, context)
         );
-        return Doc.Concat(ref docs);
+
+        var declarationDoc = Doc.Concat(ref declarationDocs);
+
+        // Use PrintForFieldOrProperty to handle attribute placement
+        return AttributeLists.PrintForFieldOrProperty(node.AttributeLists, declarationDoc, context);
     }
 }

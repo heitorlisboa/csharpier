@@ -29,6 +29,8 @@ internal class PrinterOptions(Formatter formatter)
     public Formatter Formatter { get; set; } = formatter;
     public XmlWhitespaceSensitivity XmlWhitespaceSensitivity { get; set; } =
         XmlWhitespaceSensitivity.Strict;
+    public FieldAttributePlacement FieldAttributePlacement { get; set; } =
+        FieldAttributePlacement.SeparateLine;
 
     public const int WidthUsedByTests = 100;
 

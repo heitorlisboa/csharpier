@@ -251,6 +251,31 @@ xmlWhitespaceSensitivity: xaml
     }
 
     [Test]
+    public async Task Should_Return_FieldAttributePlacement_With_Json()
+    {
+        var context = new TestContext();
+        context.WhenAFileExists(
+            "c:/test/.csharpierrc",
+            "{ \"fieldAttributePlacement\": \"allowInline\" }"
+        );
+
+        var result = await context.CreateProviderAndGetOptionsFor("c:/test", "c:/test/test.cs");
+
+        result.FieldAttributePlacement.Should().Be(FieldAttributePlacement.AllowInline);
+    }
+
+    [Test]
+    public async Task Should_Return_FieldAttributePlacement_With_Yaml()
+    {
+        var context = new TestContext();
+        context.WhenAFileExists("c:/test/.csharpierrc", "fieldAttributePlacement: allowInline");
+
+        var result = await context.CreateProviderAndGetOptionsFor("c:/test", "c:/test/test.cs");
+
+        result.FieldAttributePlacement.Should().Be(FieldAttributePlacement.AllowInline);
+    }
+
+    [Test]
     public async Task Should_Return_IndentSize_For_Override_With_Yaml()
     {
         var context = new TestContext();
@@ -360,6 +385,23 @@ overrides:
         result.Width.Should().Be(10);
         result.EndOfLine.Should().Be(EndOfLine.CRLF);
         result.XmlWhitespaceSensitivity.Should().Be(XmlWhitespaceSensitivity.Xaml);
+    }
+
+    [Test]
+    public async Task Should_Support_EditorConfig_FieldAttributePlacement()
+    {
+        var context = new TestContext();
+        context.WhenAFileExists(
+            "c:/test/.editorconfig",
+            """
+            [*]
+            csharpier_field_attribute_placement = allowinline
+            """
+        );
+
+        var result = await context.CreateProviderAndGetOptionsFor("c:/test", "c:/test/test.cs");
+
+        result.FieldAttributePlacement.Should().Be(FieldAttributePlacement.AllowInline);
     }
 
     [Test]
@@ -842,6 +884,7 @@ overrides:
         printerOptions.IndentSize.Should().Be(4);
         printerOptions.UseTabs.Should().BeFalse();
         printerOptions.EndOfLine.Should().Be(EndOfLine.Auto);
+        printerOptions.FieldAttributePlacement.Should().Be(FieldAttributePlacement.SeparateLine);
     }
 
     private static void ShouldHaveDefaultXmlOptions(PrinterOptions printerOptions)

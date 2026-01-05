@@ -17,6 +17,10 @@ internal class ConfigurationFileOptions
     [JsonConverter(typeof(CaseInsensitiveEnumConverter<EndOfLine>))]
     public EndOfLine EndOfLine { get; init; }
 
+    [JsonConverter(typeof(CaseInsensitiveEnumConverter<FieldAttributePlacement>))]
+    public FieldAttributePlacement FieldAttributePlacement { get; init; } =
+        FieldAttributePlacement.SeparateLine;
+
     public Override[] Overrides { get; init; } = [];
 
     public PrinterOptions? ConvertToPrinterOptions(string filePath)
@@ -43,6 +47,7 @@ internal class ConfigurationFileOptions
                 Width = matchingOverride.PrintWidth,
                 EndOfLine = matchingOverride.EndOfLine,
                 XmlWhitespaceSensitivity = matchingOverride.XmlWhitespaceSensitivity,
+                FieldAttributePlacement = matchingOverride.FieldAttributePlacement,
             };
         }
 
@@ -56,6 +61,7 @@ internal class ConfigurationFileOptions
                 Width = this.PrintWidth,
                 EndOfLine = this.EndOfLine,
                 XmlWhitespaceSensitivity = this.XmlWhitespaceSensitivity,
+                FieldAttributePlacement = this.FieldAttributePlacement,
             };
         }
 
@@ -85,6 +91,10 @@ internal class Override
 
     [JsonConverter(typeof(CaseInsensitiveEnumConverter<EndOfLine>))]
     public EndOfLine EndOfLine { get; init; }
+
+    [JsonConverter(typeof(CaseInsensitiveEnumConverter<FieldAttributePlacement>))]
+    public FieldAttributePlacement FieldAttributePlacement { get; init; } =
+        FieldAttributePlacement.SeparateLine;
 
     public string Files { get; init; } = string.Empty;
 

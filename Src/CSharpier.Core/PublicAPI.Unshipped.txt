@@ -1,1 +1,5 @@
-﻿
+﻿CSharpier.Core.CodeFormatterOptions.FieldAttributePlacement.get -> CSharpier.Core.FieldAttributePlacement
+CSharpier.Core.CodeFormatterOptions.FieldAttributePlacement.init -> void
+CSharpier.Core.FieldAttributePlacement
+CSharpier.Core.FieldAttributePlacement.AllowInline = 1 -> CSharpier.Core.FieldAttributePlacement
+CSharpier.Core.FieldAttributePlacement.SeparateLine = 0 -> CSharpier.Core.FieldAttributePlacement

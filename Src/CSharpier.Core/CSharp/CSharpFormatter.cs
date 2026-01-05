@@ -155,6 +155,7 @@ public static class CSharpFormatter
                     LineEnding = lineEnding,
                     IndentSize = printerOptions.IndentSize,
                     UseTabs = printerOptions.UseTabs,
+                    FieldAttributePlacement = printerOptions.FieldAttributePlacement,
                 },
             };
             var document = Node.Print(rootNode, printingContext);
@@ -181,6 +182,7 @@ public static class CSharpFormatter
                         LineEnding = lineEnding,
                         IndentSize = printerOptions.IndentSize,
                         UseTabs = printerOptions.UseTabs,
+                        FieldAttributePlacement = printerOptions.FieldAttributePlacement,
                     },
                 };
                 document = Node.Print(

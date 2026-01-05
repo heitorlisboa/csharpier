@@ -17,7 +17,8 @@ JSON
   "printWidth": 100,
   "useTabs": false,
   "indentSize": 4,
-  "endOfLine": "auto"
+  "endOfLine": "auto",
+  "fieldAttributePlacement": "separateLine"
 }
 ```
 YAML
@@ -26,6 +27,7 @@ printWidth: 100
 useTabs: false
 indentSize: 4
 endOfLine: auto
+fieldAttributePlacement: separateLine
 ```
 
 #### Print Width
@@ -51,6 +53,43 @@ Valid options:
 - "crlf" - Carriage Return + Line Feed characters (\r\n), common on Windows
 
 Default `auto`
+
+#### Field Attribute Placement
+
+Controls how attributes are placed on fields and properties.
+
+Valid options:
+
+- "separateLine" - Attributes are always placed on a separate line from the field/property declaration. A blank line is added before the attribute if there are other members above.
+- "allowInline" - Attributes can be placed on the same line as the field/property declaration if they fit within the print width. If they don't fit, each attribute is placed on its own line without forcing a blank line before.
+
+Default `separateLine`
+
+Example with `separateLine` (default):
+```csharp
+public class Example
+{
+    private int _other;
+
+    [Obsolete]
+    private int _field;
+
+    [Required]
+    public string Name { get; set; }
+}
+```
+
+Example with `allowInline`:
+```csharp
+public class Example
+{
+    private int _other;
+    [Obsolete] private int _field;
+    [Required] public string Name { get; set; }
+}
+```
+
+Note: This option only affects fields and properties. Methods always have attributes on separate lines.
 
 ### Configuration Overrides ###
 Overrides allows you to specify different configuration options based on glob patterns. This can be used to format non-standard extensions, or to change options based on file path. Top level options will apply to `**/*.{cs,csx}`
@@ -113,3 +152,8 @@ indent_size = 2
 max_line_length = 80
 ```
 
+CSharpier-specific options are prefixed with `csharpier_`:
+```ini
+[*.cs]
+csharpier_field_attribute_placement = allowinline
+```

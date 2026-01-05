@@ -133,4 +133,87 @@ var someVariable =   someValue;
 
         result.Code.Should().Be("public class ClassName { }" + lineEnding);
     }
+
+    [Test]
+    public void Format_Should_Put_Field_Attribute_On_Separate_Line_By_Default()
+    {
+        var code = "public class C { [Obsolete] private int _field; }";
+        var result = CSharpFormatter.Format(code);
+
+        result.Code.Should().Be("public class C\n{\n    [Obsolete]\n    private int _field;\n}\n");
+    }
+
+    [Test]
+    public void Format_Should_Put_Field_Attribute_On_Same_Line_When_AllowInline()
+    {
+        var code = "public class C { [Obsolete] private int _field; }";
+        var result = CSharpFormatter.Format(
+            code,
+            new CodeFormatterOptions { FieldAttributePlacement = FieldAttributePlacement.AllowInline }
+        );
+
+        result.Code.Should().Be("public class C\n{\n    [Obsolete] private int _field;\n}\n");
+    }
+
+    [Test]
+    public void Format_Should_Break_Long_Field_Attributes_When_AllowInline()
+    {
+        var code =
+            "public class C { [VeryLongAttributeName] [AnotherLongAttributeName] private int _field; }";
+        var result = CSharpFormatter.Format(
+            code,
+            new CodeFormatterOptions
+            {
+                FieldAttributePlacement = FieldAttributePlacement.AllowInline,
+                Width = 50,
+            }
+        );
+
+        result
+            .Code.Should()
+            .Be(
+                "public class C\n{\n    [VeryLongAttributeName]\n    [AnotherLongAttributeName]\n    private int _field;\n}\n"
+            );
+    }
+
+    [Test]
+    public void Format_Should_Put_Property_Attribute_On_Same_Line_When_AllowInline()
+    {
+        var code = "public class C { [Required] public string Name { get; set; } }";
+        var result = CSharpFormatter.Format(
+            code,
+            new CodeFormatterOptions { FieldAttributePlacement = FieldAttributePlacement.AllowInline }
+        );
+
+        result
+            .Code.Should()
+            .Be("public class C\n{\n    [Required] public string Name { get; set; }\n}\n");
+    }
+
+    [Test]
+    public void Format_Should_Not_Add_Blank_Line_Before_Field_With_Attribute_When_AllowInline()
+    {
+        var code = "public class C { private int _other; [Obsolete] private int _field; }";
+        var result = CSharpFormatter.Format(
+            code,
+            new CodeFormatterOptions { FieldAttributePlacement = FieldAttributePlacement.AllowInline }
+        );
+
+        result
+            .Code.Should()
+            .Be("public class C\n{\n    private int _other;\n    [Obsolete] private int _field;\n}\n");
+    }
+
+    [Test]
+    public void Format_Should_Add_Blank_Line_Before_Field_With_Attribute_When_SeparateLine()
+    {
+        var code = "public class C { private int _other; [Obsolete] private int _field; }";
+        var result = CSharpFormatter.Format(code);
+
+        result
+            .Code.Should()
+            .Be(
+                "public class C\n{\n    private int _other;\n\n    [Obsolete]\n    private int _field;\n}\n"
+            );
+    }
 }

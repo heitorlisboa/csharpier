@@ -175,7 +175,15 @@ internal static class MembersWithForcedLines
 
             if (!addBlankLine)
             {
-                addBlankLine = member.AttributeLists.Any() || triviaContainsCommentOrNewLine;
+                // In AllowInline mode, fields and properties with attributes don't force a blank line
+                var attributesForceLine =
+                    member.AttributeLists.Any()
+                    && !(
+                        context.Options.FieldAttributePlacement == FieldAttributePlacement.AllowInline
+                        && member is BaseFieldDeclarationSyntax or BasePropertyDeclarationSyntax
+                    );
+
+                addBlankLine = attributesForceLine || triviaContainsCommentOrNewLine;
             }
 
             if (printExtraNewLines)

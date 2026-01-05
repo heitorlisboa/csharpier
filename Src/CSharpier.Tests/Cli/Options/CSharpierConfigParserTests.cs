@@ -58,4 +58,49 @@ public class CSharpierConfigParserTests
         options.Overrides.First().PrintWidth.Should().Be(10);
         options.Overrides.First().EndOfLine.Should().Be(EndOfLine.LF);
     }
+
+    [Test]
+    public void Should_Parse_FieldAttributePlacement_With_Yaml()
+    {
+        var options = CSharpierConfigParser.CreateFromContent(
+            """
+            fieldAttributePlacement: allowInline
+            """
+        );
+
+        options.FieldAttributePlacement.Should().Be(FieldAttributePlacement.AllowInline);
+    }
+
+    [Test]
+    public void Should_Parse_FieldAttributePlacement_With_Json()
+    {
+        var options = CSharpierConfigParser.CreateFromContent(
+            """
+            {
+                "fieldAttributePlacement": "allowInline"
+            }
+            """
+        );
+
+        options.FieldAttributePlacement.Should().Be(FieldAttributePlacement.AllowInline);
+    }
+
+    [Test]
+    public void Should_Parse_FieldAttributePlacement_In_Override_With_Yaml()
+    {
+        var options = CSharpierConfigParser.CreateFromContent(
+            """
+            overrides:
+                - files: "*.cs"
+                  formatter: "csharp"
+                  fieldAttributePlacement: allowInline
+            """
+        );
+
+        options.Overrides.Should().HaveCount(1);
+        options
+            .Overrides.First()
+            .FieldAttributePlacement.Should()
+            .Be(FieldAttributePlacement.AllowInline);
+    }
 }

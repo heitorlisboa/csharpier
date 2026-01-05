@@ -15,6 +15,8 @@ internal class Section(SectionData section, string directory)
     public string? Formatter { get; } = section.Keys["csharpier_formatter"];
     public string? XmlWhitespaceSensitivity { get; } =
         section.Keys["csharpier_xml_whitespace_sensitivity"];
+    public string? FieldAttributePlacement { get; } =
+        section.Keys["csharpier_field_attribute_placement"];
 
     public bool IsMatch(string fileName, bool ignoreDirectory)
     {

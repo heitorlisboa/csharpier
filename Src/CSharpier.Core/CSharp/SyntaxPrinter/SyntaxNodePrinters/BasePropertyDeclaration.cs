@@ -43,9 +43,9 @@ internal static class BasePropertyDeclaration
             semicolonToken = eventDeclarationSyntax.SemicolonToken;
         }
 
-        return Doc.Group(
+        // Build the declaration part without attributes
+        var declarationDoc = Doc.Group(
             Doc.Concat(
-                AttributeLists.Print(node, node.AttributeLists, context),
                 Modifiers.PrintSorted(node.Modifiers, context),
                 eventKeyword,
                 Node.Print(node.Type, context),
@@ -62,6 +62,9 @@ internal static class BasePropertyDeclaration
                 semicolonToken.HasValue ? Token.Print(semicolonToken.Value, context) : Doc.Null
             )
         );
+
+        // Use PrintForFieldOrProperty to handle attribute placement
+        return AttributeLists.PrintForFieldOrProperty(node.AttributeLists, declarationDoc, context);
     }
 
     private static Doc Contents(

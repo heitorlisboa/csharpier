@@ -58,6 +58,11 @@ internal class EditorConfigSections
             printerOptions.XmlWhitespaceSensitivity = xmlWhitespaceSensitivity;
         }
 
+        if (resolvedConfiguration.FieldAttributePlacement is { } fieldAttributePlacement)
+        {
+            printerOptions.FieldAttributePlacement = fieldAttributePlacement;
+        }
+
         return printerOptions;
     }
 
@@ -69,6 +74,7 @@ internal class EditorConfigSections
         public int? MaxLineLength { get; }
         public EndOfLine? EndOfLine { get; }
         public XmlWhitespaceSensitivity? XmlWhitespaceSensitivity { get; set; }
+        public FieldAttributePlacement? FieldAttributePlacement { get; set; }
         public string? Formatter { get; }
 
         public ResolvedConfiguration(List<Section> sections)
@@ -130,6 +136,20 @@ internal class EditorConfigSections
             }
 
             this.Formatter = sections.LastOrDefault(o => o.Formatter is not null)?.Formatter;
+
+            var fieldAttributePlacement = sections
+                .LastOrDefault(o => o.FieldAttributePlacement != null)
+                ?.FieldAttributePlacement;
+            if (
+                Enum.TryParse(
+                    fieldAttributePlacement,
+                    true,
+                    out FieldAttributePlacement parsedFieldAttributePlacement
+                )
+            )
+            {
+                this.FieldAttributePlacement = parsedFieldAttributePlacement;
+            }
         }
     }
 }
