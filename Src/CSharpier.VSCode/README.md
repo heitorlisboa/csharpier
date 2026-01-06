@@ -1,20 +1,27 @@
-# CSharpier Formatter for Visual Studio Code
+# CSharpier Configurable (fork) for Visual Studio Code
 
-This extension makes use of the dotnet tool [CSharpier](https://github.com/belav/csharpier) to format your code. This extension is versioned independently from CSharpier itself.
+This extension makes use of the dotnet tool [CSharpier Configurable](https://github.com/heitorlisboa/csharpier) to format your code, which is a fork of [CSharpier](https://github.com/belav/csharpier). This extension is versioned independently from the dotnet tool itself.
 
+CSharpier Configurable is a fork of CSharpier that allows for additional configuration. \
 CSharpier is an opinionated code formatter for c# and xml. \
 It provides very few options and a deterministic way to enforce formatting of your code. \
 The printing process was ported from [prettier](https://prettier.io) but has evolved over time.
 
 ## Installation
 
-Install through VS Code extensions. Search for `CSharpier`
+Install through Open VSX extensions. Follow [this guide](https://github.com/eclipse/openvsx/wiki/Using-Open-VSX-in-VS-Code) to use Open VSX in VS Code, then search for `CSharpier Configurable` in the extensions tab.
 
-Can also be installed in VS Code: Launch VS Code Quick Open (Ctrl+P), paste the following command, and press enter.
+<!-- Can also be installed in VS Code: Launch VS Code Quick Open (Ctrl+P), paste the following command, and press enter.
 
 ```
 ext install csharpier.csharpier-vscode
-```
+``` -->
+
+## Additional configuration
+
+- `fieldAttributePlacement`: Controls how attributes are placed on fields and properties.
+
+See [`Configuration.md`](/docs/Configuration.md)
 
 ## CSharpier Version
 The extension determines which version of csharpier is needed to format a given file by looking for a dotnet manifest file. If one is not found it looks for a globally installed version of CSharpier.

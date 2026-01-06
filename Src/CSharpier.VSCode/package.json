@@ -1,18 +1,18 @@
 {
-    "name": "csharpier-vscode",
-    "displayName": "CSharpier - Code formatter",
-    "description": "Code formatter using csharpier",
+    "name": "csharpier-configurable-vscode",
+    "displayName": "CSharpier Configurable",
+    "description": "Fork of CSharpier with configurable options",
     "version": "2.1.0",
-    "publisher": "csharpier",
-    "author": "CSharpier",
-    "homepage": "https://marketplace.visualstudio.com/items?itemName=csharpier.csharpier-vscode",
+    "publisher": "HeitorDot",
+    "author": "heitorlisboa",
+    "homepage": "https://open-vsx.org/extension/HeitorDot/csharpier-configurable-vscode",
     "repository": {
         "type": "git",
-        "url": "https://github.com/belav/csharpier.git"
+        "url": "https://github.com/heitorlisboa/csharpier"
     },
     "license": "MIT",
     "bugs": {
-        "url": "https://github.com/belav/csharpier/issues"
+        "url": "https://github.com/heitorlisboa/csharpier/issues"
     },
     "engines": {
         "vscode": "^1.60.0"
