@@ -1,3 +1,6 @@
+## 2.2.0
+- Add configuration for field attribute placement
+
 ## 2.1.0
 - Improved support for users that work with multiple dotnet architectures by splitting out installs of csharpier based on the architecture they were installed with.
 - Improve formatting of documents to avoid scroll jumping around

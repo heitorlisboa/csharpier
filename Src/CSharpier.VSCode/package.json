@@ -2,7 +2,7 @@
     "name": "csharpier-configurable-vscode",
     "displayName": "CSharpier Configurable",
     "description": "Fork of CSharpier with configurable options",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "publisher": "HeitorDot",
     "author": "heitorlisboa",
     "homepage": "https://open-vsx.org/extension/HeitorDot/csharpier-configurable-vscode",
