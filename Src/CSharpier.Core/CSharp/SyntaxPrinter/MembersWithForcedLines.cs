@@ -175,7 +175,11 @@ internal static class MembersWithForcedLines
 
             if (!addBlankLine)
             {
-                addBlankLine = member.AttributeLists.Any() || triviaContainsCommentOrNewLine;
+                // Only force blank line for non-field members with attributes
+                // Fields with attributes should not force blank lines (attributes can be on same line)
+                addBlankLine =
+                    (member.AttributeLists.Any() && member is not BaseFieldDeclarationSyntax)
+                    || triviaContainsCommentOrNewLine;
             }
 
             if (printExtraNewLines)

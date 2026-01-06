@@ -114,3 +114,36 @@ struct S
 {
     fixed int field[10];
 }
+
+public class FieldAttributesOnSameLine
+{
+    [Obsolete] private string ShortField;
+    [JsonIgnore] public int AnotherShortField;
+    [Required] [MaxLength(100)] private string MultipleShortAttrs;
+}
+
+public class FieldAttributesOnSeparateLines
+{
+    [Obsolete]
+    private string Field;
+
+    [JsonIgnore]
+    public int AnotherField;
+
+    [Required]
+    [MaxLength(100)]
+    private string MultipleAttrs;
+}
+
+public class FieldAttributesLongThatBreak
+{
+    [VeryLongAttributeName(SomeParameter = "some very long value that will not fit")]
+    private string Field;
+}
+
+public class MultipleFieldsNoBlankLines
+{
+    [Obsolete] private string Field1;
+    [JsonIgnore] private string Field2;
+    [Required] private string Field3;
+}
